@@ -22,3 +22,10 @@
 | [DSH Paper Theme](https://github.com/Baurt-Li/dsh-paper-theme) | 给 DeepSeek Harness 的浅色界面换上米纸底色、赭色按钮和衬线标题。这个主页的配色也取自它。 |
 
 [浏览全部仓库 →](https://github.com/Baurt-Li?tab=repositories)
+
+## 🐍 贡献贪吃蛇
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Baurt-Li/Baurt-Li/contribution-art/snake-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Baurt-Li/Baurt-Li/contribution-art/snake-light.svg" alt="贪吃蛇沿着 Baurt-Li 过去一年的 GitHub 贡献日历移动，逐格吃掉有贡献的日子">
+</picture>
