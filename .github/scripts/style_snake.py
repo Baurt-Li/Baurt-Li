@@ -1,4 +1,4 @@
-"""Frame the animated GitHub calendar in the profile's paper and ink colors."""
+"""Match the contribution snake to the lights and sky of Lofi Night."""
 
 from pathlib import Path
 import sys
@@ -9,14 +9,14 @@ ET.register_namespace("", SVG)
 
 THEMES = {
     "light": {
-        "paper": "#F7F1E5", "ink": "#403126", "muted": "#6D5C50",
-        "rule": "#D7CAB5", "snake": "#557331",
-        "cells": ["#E9E0D1", "#E8BD8B", "#D99A63", "#B6683D", "#843F28"],
+        "paper": "#241641", "ink": "#FFF1DB", "muted": "#D8CAF5",
+        "rule": "#53426F", "snake": "#FF83BD",
+        "cells": ["#38284E", "#815944", "#B77F47", "#F8BD68", "#FFF0BA"],
     },
     "dark": {
-        "paper": "#24231F", "ink": "#F5E8D3", "muted": "#C7BBA6",
-        "rule": "#494439", "snake": "#D9F982",
-        "cells": ["#39362F", "#73513B", "#AA6F43", "#DC9B60", "#F5CE91"],
+        "paper": "#160D30", "ink": "#F6ECFF", "muted": "#CDB8FF",
+        "rule": "#413564", "snake": "#6EE7FF",
+        "cells": ["#2B2043", "#745137", "#AC7642", "#EBAB55", "#FFF1B8"],
     },
 }
 
@@ -38,7 +38,7 @@ def style_calendar(source, theme, destination):
     svg.insert(0, title)
     border = ET.Element("rect", {
         "x": str(left + 1), "y": str(top + 1),
-        "width": str(width - 2), "height": str(height - 2), "rx": "16",
+        "width": str(width - 2), "height": str(height - 2), "rx": "3",
         "fill": theme["paper"], "stroke": theme["rule"],
     })
     svg.insert(1, border)

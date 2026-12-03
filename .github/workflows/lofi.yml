@@ -1,0 +1,46 @@
+name: Refresh Lofi Night
+
+on:
+  schedule:
+    - cron: "37 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/render-lofi.mjs"
+      - ".github/workflows/lofi.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lofi-night
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Get the Lofi Night renderer
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: monokernn/readme-atelier
+          ref: 37869cbb55133bd8594c068a45d77e10556b2dfb
+          path: .atelier-engine
+          persist-credentials: false
+      - name: Install renderer dependencies
+        working-directory: .atelier-engine
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Generate cards from the public profile
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/render-lofi.mjs .atelier-engine
+      - name: Publish updated cards
+        run: |
+          git add -- assets/lofi
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh Lofi Night artwork"
+            git push
+          fi
